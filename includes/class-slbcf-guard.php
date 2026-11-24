@@ -104,7 +104,7 @@ final class SLBCF_Guard {
 
 		$api = SLBCF_API::for_site();
 		if ( ! $api ) {
-			SLBCF_Log::add( $ip, $username, $form, 'failed', __( 'Cloudflare is not set up yet.', 'simple-login-blocklist-with-cloudflare' ) );
+			SLBCF_Log::add( $ip, $username, $form, 'failed', __( 'Cloudflare is not set up yet.', 'khrlzhfr-simple-login-blocklist-with-cloudflare' ) );
 			return;
 		}
 

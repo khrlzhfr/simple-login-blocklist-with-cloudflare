@@ -1,10 +1,10 @@
-=== Simple Login Blocklist with Cloudflare ===
+=== khrlzhfr Simple Login Blocklist with Cloudflare ===
 Contributors: khrlzhfr
 Tags: security, login, brute force, cloudflare, waf
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Adds the IP address of anyone who tries to log in as a trap username (admin, roo
 
 == Description ==
 
-Nobody legitimate logs in as "admin" or "root" on a site that has no such account, so whoever tries is almost certainly a bot. Simple Login Blocklist with Cloudflare adds their IP address to a list in your Cloudflare account. A Cloudflare WAF custom rule then blocks everything on that list at Cloudflare's edge, before it reaches your server.
+Nobody legitimate logs in as "admin" or "root" on a site that has no such account, so whoever tries is almost certainly a bot. khrlzhfr Simple Login Blocklist with Cloudflare adds their IP address to a list in your Cloudflare account. A Cloudflare WAF custom rule then blocks everything on that list at Cloudflare's edge, before it reaches your server.
 
 * **Trap usernames:** admin, administrator, root and webmaster by default; change them in wp-config.php.
 * **Covers** the login form, XML-RPC, application passwords and the lost password form.
@@ -84,6 +84,10 @@ Nothing is sent for any other login, and nothing is sent until you add the setti
 
 == Changelog ==
 
+= 2.1.0 =
+* Renamed to khrlzhfr Simple Login Blocklist with Cloudflare. The folder and text domain are now `khrlzhfr-simple-login-blocklist-with-cloudflare`. To switch a site, install this version, then delete the old copy: settings and data are kept.
+* If two copies are installed, only one runs and the Plugins screen says which. Deleting a copy no longer removes data another installed copy still uses.
+
 = 2.0.0 =
 * Renamed from CF Login Guard to Simple Login Blocklist with Cloudflare.
 * Settings now go in one `SLBCF_CONFIG` array, with per-site overrides on multisite.
@@ -99,6 +103,9 @@ Nothing is sent for any other login, and nothing is sent until you add the setti
 * First release, as CF Login Guard.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+New name and folder. Install this version first, then delete the old copy; your settings and data are kept.
 
 = 2.0.0 =
 Renamed from CF Login Guard. Delete CF Login Guard and replace the CFLG_ constants in wp-config.php with SLBCF_CONFIG.

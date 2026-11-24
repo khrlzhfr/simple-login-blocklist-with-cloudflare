@@ -50,7 +50,7 @@ final class SLBCF_API {
 
 		if ( ! is_array( $data ) ) {
 			/* translators: %d: HTTP status code */
-			return new WP_Error( 'slbcf_bad_response', sprintf( __( 'Unexpected response from Cloudflare (HTTP %d).', 'simple-login-blocklist-with-cloudflare' ), $code ), [ 'status' => $code ] );
+			return new WP_Error( 'slbcf_bad_response', sprintf( __( 'Unexpected response from Cloudflare (HTTP %d).', 'khrlzhfr-simple-login-blocklist-with-cloudflare' ), $code ), [ 'status' => $code ] );
 		}
 
 		if ( empty( $data['success'] ) ) {
@@ -98,7 +98,7 @@ final class SLBCF_API {
 			}
 			if ( ! $found ) {
 				/* translators: %s: list name */
-				return new WP_Error( 'slbcf_no_list', sprintf( __( 'No list named %s was found in this Cloudflare account.', 'simple-login-blocklist-with-cloudflare' ), $list ) );
+				return new WP_Error( 'slbcf_no_list', sprintf( __( 'No list named %s was found in this Cloudflare account.', 'khrlzhfr-simple-login-blocklist-with-cloudflare' ), $list ) );
 			}
 		}
 
@@ -110,7 +110,7 @@ final class SLBCF_API {
 		];
 		if ( 'ip' !== $out['kind'] ) {
 			/* translators: %s: list name */
-			return new WP_Error( 'slbcf_wrong_kind', sprintf( __( 'The Cloudflare list %s is not an IP list.', 'simple-login-blocklist-with-cloudflare' ), $out['name'] ) );
+			return new WP_Error( 'slbcf_wrong_kind', sprintf( __( 'The Cloudflare list %s is not an IP list.', 'khrlzhfr-simple-login-blocklist-with-cloudflare' ), $out['name'] ) );
 		}
 
 		set_transient( $key, $out, DAY_IN_SECONDS );

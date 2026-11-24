@@ -1,6 +1,6 @@
-# Simple Login Blocklist with Cloudflare
+# khrlzhfr Simple Login Blocklist with Cloudflare
 
-By [Khairil Zhafri](https://khrlzh.fr). Version 2.0.0. Requires WordPress 6.4+ and PHP 7.4+. Folder, main file and text domain: `simple-login-blocklist-with-cloudflare`. Formerly **CF Login Guard**.
+By [Khairil Zhafri](https://khrlzh.fr). Version 2.1.0. Requires WordPress 6.4+ and PHP 7.4+. Folder and text domain: `khrlzhfr-simple-login-blocklist-with-cloudflare`; main file `simple-login-blocklist-with-cloudflare.php`. Formerly **CF Login Guard**.
 
 Adds the IP address of anyone who tries to log in or reset a password as a trap username (`admin`, `administrator`, `root`, `webmaster` by default) to a Cloudflare IP list. A Cloudflare WAF custom rule blocks everything on the list at the edge. The plugin never blocks anyone itself and never changes the login result.
 
@@ -39,7 +39,7 @@ Delete CF Login Guard, install this, and replace the `CFLG_` constants: `CFLG_AP
 
 ## Installing
 
-**From GitHub (gets updates straight away):** download `simple-login-blocklist-with-cloudflare.zip` from the [latest release](https://github.com/khrlzhfr/simple-login-blocklist-with-cloudflare/releases/latest), then upload it under Plugins → Add New → Upload Plugin. New versions appear under Dashboard → Updates as soon as they are released on GitHub; select **Enable auto-updates** next to the plugin to install them automatically.
+**From GitHub (gets updates straight away):** download `khrlzhfr-simple-login-blocklist-with-cloudflare.zip` from the [latest release](https://github.com/khrlzhfr/simple-login-blocklist-with-cloudflare/releases/latest), then upload it under Plugins → Add New → Upload Plugin. New versions appear under Dashboard → Updates as soon as they are released on GitHub; select **Enable auto-updates** next to the plugin to install them automatically.
 
 **From WordPress.org:** once approved in the Plugin Directory, install **Simple Login Blocklist with Cloudflare** from Plugins → Add New. Updates arrive through WordPress.org.
 
@@ -49,7 +49,7 @@ Both are the same plugin. The GitHub copy also contains an updater (`includes/gi
 
 1. Bump `Version:` and `SLBCF_VERSION` in `simple-login-blocklist-with-cloudflare.php`, `Stable tag:` in `readme.txt`, and add a changelog entry to both readmes.
 2. Commit, then publish a release with a matching tag (for example `v2.0.1`) on GitHub's Releases page, or push the tag.
-3. The Release workflow checks the version and attaches `simple-login-blocklist-with-cloudflare.zip`. Sites installed from GitHub see the update straight away.
+3. The Release workflow checks the version and attaches `khrlzhfr-simple-login-blocklist-with-cloudflare.zip`. Sites installed from GitHub see the update straight away.
 4. Once the plugin is approved on WordPress.org, copy the same version to its SVN repository, leaving out the files in `.distignore`.
 
 If Cloudflare changes its [IP ranges](https://www.cloudflare.com/ips/), update `SLBCF_Guard::CLOUDFLARE_RANGES`.
@@ -57,6 +57,8 @@ If Cloudflare changes its [IP ranges](https://www.cloudflare.com/ips/), update `
 Deleting the plugin removes its log and cached lookups from every site. Addresses already on the Cloudflare list stay there.
 
 ## Changelog
+
+**2.1.0** — Renamed to khrlzhfr Simple Login Blocklist with Cloudflare. The folder and text domain are now `khrlzhfr-simple-login-blocklist-with-cloudflare`. To switch a site, install this version, then delete the old copy: settings and data are kept; If two copies are installed, only one runs and the Plugins screen says which. Deleting a copy no longer removes data another installed copy still uses.
 
 **2.0.0** — Renamed from CF Login Guard; `SLBCF_CONFIG` array with multisite overrides; Tools page with recent attempts and setup; `CF-Connecting-IP` trusted only from Cloudflare; real accounts never trapped; IPv6 allow ranges; one call per address per hour; list by name; GitHub updates.
 

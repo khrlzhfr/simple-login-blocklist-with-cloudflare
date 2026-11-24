@@ -13,6 +13,6 @@ require_once dirname( __DIR__ ) . '/lib/plugin-update-checker/plugin-update-chec
 $simple_login_blocklist_updates = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
 	'https://github.com/khrlzhfr/simple-login-blocklist-with-cloudflare/',
 	SLBCF_FILE,
-	'simple-login-blocklist-with-cloudflare'
+	dirname( plugin_basename( SLBCF_FILE ) ) // Keep updates in whichever folder this copy was installed in.
 );
 $simple_login_blocklist_updates->getVcsApi()->enableReleaseAssets( '/simple-login-blocklist-with-cloudflare\.zip$/' );
